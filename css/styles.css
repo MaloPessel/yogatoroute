@@ -125,10 +125,9 @@
   .header-droite{display:flex;align-items:center;gap:8px;flex:none;}
   .badge-pause{
     display:flex;align-items:center;gap:5px;
-    border:1px solid var(--accent-doux);color:var(--accent-fort);
-    border-radius:99px;padding:5px 12px;
+    /* Une étiquette, pas un bouton : sans contour ni fond, rien n'invite à cliquer. */
+    color:var(--accent-fort);
     font:600 .72rem 'Karla';white-space:nowrap;
-    background:var(--blanc-brume-50);
     transition:color .4s ease,border-color .4s ease;
   }
   /* Bascule de langue FR / EN — pastille dorée (fil conducteur) sur la langue active */
@@ -146,8 +145,9 @@
   .lang-opt:hover{color:var(--encre);}
   .lang-opt.actif{background:var(--dore-pale);color:var(--dore-fort);}
   .lang-opt:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
-  /* Écrans étroits : le badge « Mode pause » s'efface pour laisser la place à la bascule */
-  @media (max-width:359px){ .badge-pause{display:none;} }
+  /* Téléphones : le badge « Mode pause » s'efface pour laisser la place à la bascule.
+     À 359px, la bascule était coupée sur les iPhone de 375 à 414px (« EN » hors écran). */
+  @media (max-width:439px){ .badge-pause{display:none;} }
 
   /* ---------- Écrans ---------- */
   .ecran{display:none;flex:1;flex-direction:column;overflow-y:auto;overflow-x:hidden;}
@@ -232,7 +232,7 @@
   .note-secu [data-icon]{color:var(--dore-fort);} /* doré discret — fil conducteur */
   .copyright{
     margin-top:14px;font-size:.72rem;text-align:center;
-    color:var(--accent-fort);opacity:.5;transition:color .4s ease;
+    color:var(--encre-douce);   /* l'opacité .5 tombait à ~2:1 de contraste */
   }
 
   /* ===================== SÉANCE ===================== */
@@ -259,6 +259,9 @@
     font:600 .78rem 'Karla';cursor:pointer;white-space:nowrap;
     transition:background .2s ease,color .2s ease,border-color .2s ease;
   }
+  /* Zone tactile portée à 44px de haut sans changer la pastille visible */
+  .seance-top .retour{position:relative;}
+  .seance-top .retour::after{content:"";position:absolute;inset:-6px 0;}
   .seance-top .retour:hover{background:var(--encre-06);color:var(--encre);border-color:var(--encre-28);}
 
   .scene-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0;}
